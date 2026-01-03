@@ -1,8 +1,9 @@
+// next.config.js
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
-  reactCompiler: true,
+  /* Configurações básicas */
+  reactStrictMode: true,
 };
 
-export default nextConfig;
+module.exports = nextConfig;

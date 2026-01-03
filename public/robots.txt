@@ -1,0 +1,11 @@
+# *
+User-agent: *
+Allow: /
+Disallow: /api/*
+Disallow: /admin/*
+
+# Host
+Host: https://hgs-exportberatung.com
+
+# Sitemaps
+Sitemap: https://hgs-exportberatung.com/sitemap.xml
