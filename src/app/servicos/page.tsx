@@ -1,6 +1,6 @@
 import ServiceCard from '@/components/pages/services/ServiceCard';
 import Link from 'next/link';
-import { ArrowLeft, Check, Globe, Users, FileText, BarChart3 } from 'lucide-react';
+import { ArrowLeft } from 'lucide-react';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
@@ -57,12 +57,12 @@ export default function ServicosPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-gray-50 dark:bg-gray-950 transition-colors duration-300">
       {/* Hero Section */}
       <section className="bg-gradient-to-r from-primary-900 to-primary-700 text-white py-16">
         <div className="container mx-auto px-4 text-center">
           <h1 className="text-4xl font-bold mb-6">Nossos Serviços</h1>
-          <p className="text-xl max-w-3xl mx-auto">
+          <p className="text-xl max-w-3xl mx-auto text-primary-100">
             Soluções completas em consultoria de exportação
           </p>
         </div>
@@ -71,10 +71,10 @@ export default function ServicosPage() {
       {/* Pacotes de Serviços */}
       <section className="container mx-auto px-4 py-16">
         <div className="text-center mb-12">
-          <h2 className="text-3xl font-bold text-gray-800 mb-4">
+          <h2 className="text-3xl font-bold text-gray-800 dark:text-gray-200 mb-4">
             Pacotes de Promoção de Exportações
           </h2>
-          <p className="text-gray-600 max-w-3xl mx-auto">
+          <p className="text-gray-600 dark:text-gray-400 max-w-3xl mx-auto">
             Escolha o pacote ideal para sua empresa
           </p>
         </div>
@@ -95,7 +95,7 @@ export default function ServicosPage() {
         <div className="text-center mt-12">
           <Link
             href="/contato"
-            className="inline-block bg-accent-500 hover:bg-accent-600 text-white font-semibold py-3 px-8 rounded-lg text-lg transition-colors"
+            className="inline-block bg-accent-500 hover:bg-accent-600 text-white font-semibold py-3 px-8 rounded-lg text-lg transition-colors shadow-md hover:shadow-lg"
           >
             Falar com Consultor
           </Link>
@@ -104,7 +104,10 @@ export default function ServicosPage() {
 
       {/* Botão Voltar */}
       <div className="container mx-auto px-4 pb-12">
-        <Link href="/" className="inline-flex items-center text-primary-600 hover:text-primary-700 font-medium">
+        <Link
+          href="/"
+          className="inline-flex items-center text-primary-600 dark:text-primary-400 hover:text-primary-700 dark:hover:text-primary-300 font-medium transition-colors"
+        >
           <ArrowLeft className="h-5 w-5 mr-2" />
           Voltar para página inicial
         </Link>

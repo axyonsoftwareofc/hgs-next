@@ -2,9 +2,18 @@
 
 import Link from 'next/link';
 import { Mail, Phone, MapPin, Globe, FileText, Shield, CheckCircle } from 'lucide-react';
+import { useTheme } from 'next-themes';
+import { useEffect, useState } from 'react';
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
+
+  const [mounted, setMounted] = useState(false);
+  const { theme } = useTheme();
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   const services = [
     { href: '/servicos', label: 'Pacotes de Serviços' },

@@ -1,25 +1,73 @@
-// src/components/layout/Header.tsx - VERSÃO CORRIGIDA
 'use client';
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Menu, X, Phone, Moon, Sun } from 'lucide-react';
-import { useTheme } from 'next-themes';
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const [isDark, setIsDark] = useState(false);
   const [mounted, setMounted] = useState(false);
   const pathname = usePathname();
 
-  // 🎯 HOOK DO TEMA - AGORA DEVE FUNCIONAR
-  const { theme, setTheme } = useTheme();
-
+  // Carregar tema ao montar
   useEffect(() => {
+    const savedTheme = localStorage.getItem('theme');
+    const shouldBeDark = savedTheme === 'dark';
+
+    setIsDark(shouldBeDark);
+
+    // Garantir que o HTML tem a classe correta
+    const html = document.documentElement;
+    if (shouldBeDark) {
+      html.classList.remove('light');
+      html.classList.add('dark');
+      html.style.colorScheme = 'dark';
+    } else {
+      html.classList.remove('dark');
+      html.classList.add('light');
+      html.style.colorScheme = 'light';
+    }
+
     setMounted(true);
+
+    // Log para debug
+    console.log('Tema carregado:', savedTheme, 'isDark:', shouldBeDark);
+    console.log('HTML classes:', html.className);
   }, []);
 
+  // Alternar tema
+  const toggleTheme = () => {
+    const newIsDark = !isDark;
+    setIsDark(newIsDark);
+
+    // Atualizar HTML
+    const html = document.documentElement;
+
+    if (newIsDark) {
+      // Mudar para dark
+      html.classList.remove('light');
+      html.classList.add('dark');
+      html.style.colorScheme = 'dark';
+      localStorage.setItem('theme', 'dark');
+
+      console.log('Trocado para DARK');
+      console.log('HTML classes:', html.className);
+    } else {
+      // Mudar para light
+      html.classList.remove('dark');
+      html.classList.add('light');
+      html.style.colorScheme = 'light';
+      localStorage.setItem('theme', 'light');
+
+      console.log('Trocado para LIGHT');
+      console.log('HTML classes:', html.className);
+    }
+  };
+
+  // Scroll effect
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 10);
@@ -36,20 +84,6 @@ const Header = () => {
     { href: '/faq', label: 'FAQ' },
     { href: '/contato', label: 'Contato' },
   ];
-
-  // Não renderize até montar no client (evita hydration mismatch)
-  if (!mounted) {
-    return (
-      <header className="bg-white dark:bg-gray-900 py-4">
-        <div className="container mx-auto px-4">
-          <div className="flex items-center justify-between">
-            {/* Logo placeholder */}
-            <div className="h-12 w-12 bg-gray-200 dark:bg-gray-700 rounded-lg animate-pulse" />
-          </div>
-        </div>
-      </header>
-    );
-  }
 
   return (
     <header
@@ -95,19 +129,30 @@ const Header = () => {
               </Link>
             ))}
 
-            {/* 🎯 BOTÃO DE TEMA - AGORA FUNCIONAL */}
-            <button
-              onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
-              className="p-2.5 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
-              aria-label={`Mudar para tema ${theme === 'dark' ? 'claro' : 'escuro'}`}
-              title={`Tema atual: ${theme === 'dark' ? 'Escuro' : 'Claro'}`}
-            >
-              {theme === 'dark' ? (
-                <Sun className="h-5 w-5 text-yellow-500" />
-              ) : (
-                <Moon className="h-5 w-5 text-gray-700 dark:text-gray-300" />
+            {/* 🎯 BOTÃO DE TEMA COM DEBUG VISUAL */}
+            <div className="relative">
+              <button
+                onClick={toggleTheme}
+                className="p-2.5 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors flex items-center justify-center min-w-[44px] min-h-[44px] group"
+                aria-label={`Mudar para tema ${isDark ? 'claro' : 'escuro'}`}
+                title={`Tema atual: ${isDark ? 'Escuro' : 'Claro'}. Clique para alternar`}
+                disabled={!mounted}
+              >
+                {!mounted ? (
+                  // Placeholder durante carregamento
+                  <div className="h-5 w-5 bg-gray-300 dark:bg-gray-600 rounded-full animate-pulse" />
+                ) : isDark ? (
+                  <Sun className="h-5 w-5 text-yellow-500 transition-transform group-hover:rotate-45" />
+                ) : (
+                  <Moon className="h-5 w-5 text-gray-700 dark:text-gray-300 transition-transform group-hover:rotate-12" />
+                )}
+              </button>
+
+              {/* Indicador visual pequeno */}
+              {mounted && (
+                <div className={`absolute -top-1 -right-1 w-3 h-3 rounded-full ${isDark ? 'bg-yellow-400' : 'bg-blue-500'}`} />
               )}
-            </button>
+            </div>
 
             {/* CTA Button */}
             <Link
@@ -124,11 +169,14 @@ const Header = () => {
           <div className="lg:hidden flex items-center space-x-3">
             {/* 🎯 BOTÃO DE TEMA MOBILE */}
             <button
-              onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
-              className="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
+              onClick={toggleTheme}
+              className="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors flex items-center justify-center min-w-[44px] min-h-[44px]"
               aria-label="Alternar tema"
+              disabled={!mounted}
             >
-              {theme === 'dark' ? (
+              {!mounted ? (
+                <div className="h-5 w-5 bg-gray-300 dark:bg-gray-600 rounded-full animate-pulse" />
+              ) : isDark ? (
                 <Sun className="h-5 w-5 text-yellow-500" />
               ) : (
                 <Moon className="h-5 w-5 text-gray-700 dark:text-gray-300" />
